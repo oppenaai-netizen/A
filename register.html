@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block title %}التسجيل - أكاديمية التعلم الرقمي{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h3>تسجيل في الدورة</h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">الاسم الكامل</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">رقم الجوال</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="course_id" class="form-label">اختر الدورة</label>
+                                <select class="form-control" id="course_id" name="course_id" required>
+                                    <option value="">-- اختر الدورة --</option>
+                                    {% for course in courses %}
+                                    <option value="{{ course.id }}">{{ course.title }} - {{ course.price }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">تأكيد التسجيل</button>
+                                <a href="{{ url_for('courses_page') }}" class="btn btn-secondary btn-lg ms-3">العودة للدورات</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

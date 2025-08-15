@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+
+{% block title %}تم التسجيل بنجاح - أكاديمية التعلم الرقمي{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="text-center">
+                    <div class="display-1 text-success">✅</div>
+                    <h2 class="text-success mb-4">تم التسجيل بنجاح!</h2>
+                    <p class="lead">شكراً لك على التسجيل في أكاديمية التعلم الرقمي</p>
+                    <p>سيتم التواصل معك قريباً لتأكيد التسجيل وإرسال تفاصيل الدورة</p>
+                    
+                    <div class="mt-4">
+                        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg me-3">العودة للرئيسية</a>
+                        <a href="{{ url_for('courses_page') }}" class="btn btn-outline-primary btn-lg">استكشاف المزيد</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}الدورات - أكاديمية التعلم الرقمي{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h1>جميع الدورات التدريبية</h1>
+        <p class="lead">اختر الدورة التي تناسب احتياجاتك وابدأ رحلة التعلم</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            {% for course in courses %}
+            <div class="col-lg-6 mb-4">
+                <div class="card course-card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title text-primary">{{ course.title }}</h4>
+                        <p class="card-text">{{ course.description }}</p>
+                        
+                        <div class="row mb-3">
+                            <div class="col-sm-6">
+                                <strong>المدرب:</strong> {{ course.instructor }}
+                            </div>
+                            <div class="col-sm-6">
+                                <strong>المدة:</strong> {{ course.duration }}
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h4 text-success mb-0">{{ course.price }}</span>
+                            <a href="{{ url_for('register') }}?course={{ course.id }}" class="btn btn-primary">سجل في الدورة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

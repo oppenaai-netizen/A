@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 mb-4">مرحباً بك في أكاديمية التعلم الرقمي</h1>
+        <p class="lead mb-4">تعلم التكنولوجيا والبرمجة مع أفضل المدربين في الوطن العربي</p>
+        <a href="{{ url_for('courses_page') }}" class="btn btn-light btn-lg">استكشف الدورات</a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg ms-3">سجل الآن</a>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>الدورات المميزة</h2>
+            <p class="text-muted">اختر من مجموعة واسعة من الدورات التدريبية المتخصصة</p>
+        </div>
+        
+        <div class="row">
+            {% for course in courses[:3] %}
+            <div class="col-md-4 mb-4">
+                <div class="card course-card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ course.title }}</h5>
+                        <p class="card-text">{{ course.description }}</p>
+                        <p class="text-muted mb-2">
+                            <strong>المدرب:</strong> {{ course.instructor }}<br>
+                            <strong>المدة:</strong> {{ course.duration }}
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5 text-success">{{ course.price }}</span>
+                            <a href="{{ url_for('register') }}" class="btn btn-primary">سجل الآن</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('courses_page') }}" class="btn btn-outline-primary">عرض جميع الدورات</a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 text-center mb-4">
+                <div class="display-4 text-primary">📚</div>
+                <h4>دورات متنوعة</h4>
+                <p>أكثر من 50 دورة في مختلف مجالات التكنولوجيا</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="display-4 text-primary">👨‍🏫</div>
+                <h4>مدربون خبراء</h4>
+                <p>نخبة من أفضل المدربين في المنطقة</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="display-4 text-primary">🏆</div>
+                <h4>شهادات معتمدة</h4>
+                <p>احصل على شهادات معتمدة بعد إكمال الدورة</p>
+            </div>
+            <div class="col-md-3 text-center mb-4">
+                <div class="display-4 text-primary">💻</div>
+                <h4>تعلم عملي</h4>
+                <p>مشاريع حقيقية وتطبيق عملي للمهارات</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
